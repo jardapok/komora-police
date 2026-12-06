@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Komora – 3D model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#141414,#ececec);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#cfcfcf,#3a3a3a);--stage:light-dark(#eceae5,#1c1c1c);--chip:light-dark(rgba(255,255,255,.88),rgba(24,24,24,.85));--acc:#e4002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px);max-width:1100px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 18px;max-width:70ch}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="band">
+<h1>Komora 150 × 200 × 260 cm a návrh polic</h1>
+<p class="sub">3D model podle zadaných rozměrů. Tažením otáčíš, kolečkem nebo dvěma prsty přibližuješ, pravým tlačítkem posouváš. Stěna mezi tebou a komorou se zprůhlední.</p>
+
+<style>
+main.band{max-width:1720px}
+.stage{position:relative;height:clamp(440px,82vh,1150px);border-radius:10px;overflow:hidden;background:var(--stage)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.lbl{position:absolute;left:0;top:0;pointer-events:none;font:600 13px/1.2 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--chip);padding:3px 7px;border-radius:5px;white-space:nowrap}
+.lbl.a{color:#fff;background:var(--acc)}
+.msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);text-align:center;padding:20px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:14px 0 0}
+.bar button{font:600 15px Archivo,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar button:focus-visible,.bar input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.door{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:15px}
+.door input{width:170px;accent-color:var(--acc);min-height:44px}
+.door output{min-width:3em;font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:600px){.door{margin-left:0;width:100%}.door input{flex:1}}
+</style>
+<div class="stage" id="stage"><div class="msg" id="msg">Načítám 3D model…</div></div>
+<div class="bar">
+  <button type="button" data-v="iso" aria-pressed="true">Z rohu</button>
+  <button type="button" data-v="out" aria-pressed="false">Z chodby</button>
+  <button type="button" data-v="top" aria-pressed="false">Shora</button>
+  <button type="button" data-v="back" aria-pressed="false">Zezadu</button>
+  <button type="button" id="shelves" aria-pressed="true">Police</button>
+  <button type="button" id="ghost" aria-pressed="true">Průhledné stěny</button>
+  <button type="button" id="labels" aria-pressed="false">Popisky</button>
+  <label class="door">Dveře <input type="range" id="door" min="0" max="90" step="1" value="75"><output id="doorv">75°</output></label>
+</div>
+</main>
+
+<style>
+.notes{padding-top:0}
+.notes h2{font-size:18px;margin:0 0 6px;border-top:2px solid var(--ink);padding-top:14px}
+.notes ul{margin:0 0 12px;padding-left:1.2em}
+.notes li{margin:4px 0}
+</style>
+<section class="band notes">
+<h2>Návrh polic</h2>
+<p class="sub">Úložný prostor je v L po zadní (50 cm) a pravé (60 cm) stěně, včetně místa nad pračkou. Levá stěna zůstane na háčky a nahoře má jednu rovnou polici, nad dveřmi nic. Desky z LTD 18 mm leží na hranolech 30 × 50 mm přišroubovaných do zdi. Počítám se zděnými nebo betonovými stěnami a stropem.</p>
+<ul>
+<li><b>L po zadní a pravé stěně</b> – police ve 90, 135, 190 a 225 cm. Rozestupy vycházejí 45, 55 a 35 cm a nad horní policí zbývá 35 cm ke stropu. CatGenie stojí pod L a má nad sebou 35 cm.</li>
+<li><b>Roh L bez sloupku</b> – pod volnou hranou pravé police vede nosník z hranolu 30 × 50 na výšku. Leží na hranolu na bočnici a na hranolu na zadní stěně, je tedy podepřený na obou koncích. K jeho boku je přišroubovaná lišta, na které leží pravý konec zadní police. Výztuha pod přední hranou zadní police (20 × 40 na výšku) vede od levé stěny až k boku nosníku a ve vnitřním rohu spoje je kovový úhelník: jedno rameno přišroubované do čela výztuhy, druhé do boku nosníku. Každá police tak leží po celém obvodu a nic nestojí na zemi.</li>
+<li><b>Bočnice u pračky</b> – 255 cm vysoká, na podlahu a ke stropu přišroubovaná úhelníky. Nese pravé police i police nad pračkou. Do místnosti se dá postavit jen naplocho přes kratší hranu.</li>
+<li><b>Revizní dvířka</b> (140–180 cm) jsou mezi policemi ve 135 a 190 cm. Hranoly pod policí ve 190 cm začínají zhruba 3 cm nad horní hranou dvířek. Před nimi nic nestojí.</li>
+<li><b>Nad pračkou</b> – jedna police ve 190 cm na hranolech u stěny se dveřmi, na pravé stěně a na bočnici. Mezi sušičkou a hranoly zůstanou asi 3 cm, nad policí je volno až ke stropu. Drogerie je nejblíž pračce, na pravých policích ve 90 a 135 cm.</li>
+<li><b>Levá stěna</b> – hned za dveřmi dvě lišty s háčky (100 a 150 cm) na vysavač, mop, smeták, štafle a žehlicí prkno. Nahoře rovná police 30 cm ve 210 cm na třech kovových konzolích, hranol by kolidoval se zárubní.</li>
+<li><b>Průchod</b> – mezi policemi vpravo a věcmi na háčcích zbývá zhruba 60 cm.</li>
+</ul>
+<style>
+.cut{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.cut th,.cut td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+.cut th{font-weight:600;color:var(--mut)}
+.cut td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+<h2>Rozpis desek LTD 18 mm</h2>
+<table class="cut stack">
+<thead><tr><th>Díl</th><th>Rozměr (cm)</th><th>Ks</th></tr></thead>
+<tbody>
+<tr><td>Bočnice u pračky</td><td class="n">255 × 70</td><td class="n">1</td></tr>
+<tr><td>Pravá stěna (90, 135, 190, 225)</td><td class="n">136 × 60</td><td class="n">4</td></tr>
+<tr><td>Zadní stěna (90, 135, 190, 225)</td><td class="n">90 × 50</td><td class="n">4</td></tr>
+<tr><td>Nad pračkou (190)</td><td class="n">70 × 60</td><td class="n">1</td></tr>
+<tr><td>Levá stěna (210)</td><td class="n">150 × 30</td><td class="n">1</td></tr>
+</tbody>
+</table>
+<p class="sub">Desek je asi 7,7 m², vejde se to do dvou velkých desek LTD 280 × 207 cm. V hobbymarketu ti díly nařežou a olepí hrany.</p>
+<h2>Hranoly a kování</h2>
+<ul>
+<li><b>Hranol 30 × 50 mm</b> – asi 25 m (nástěnné hranoly, nosníky pod pravými policemi a lišty pod spojem), tedy 9 kusů po 3 m. Nosníky jsou 133 cm, vejdou se dva do jednoho kusu. Kotvit každých 30–40 cm hmoždinkou 8 mm a vrutem 6 × 80.</li>
+<li><b>Hranol 20 × 40 mm</b> – asi 3,5 m na výztuhy zadních polic, tedy 2 kusy po 3 m. K deskám přišroubovat zespodu vruty 4 × 30.</li>
+<li><b>Kování</b> – asi 16 úhelníků 40 × 40 (spoje výztuh s nosníky a konce nosníků k hranolům), 4 úhelníky na bočnici (2× podlaha, 2× strop), 3 policové konzole 25 cm na levou polici, 2 lišty s háčky.</li>
+</ul>
+<p class="sub">Míry ověř metrem na místě, zdi ani strop nebývají úplně rovné.</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const stage = document.getElementById('stage'), msg = document.getElementById('msg');
+if (!window.THREE || !THREE.OrbitControls) {
+  msg.textContent = '3D knihovnu se nepodařilo načíst. Zkus stránku obnovit.';
+} else {
+  msg.remove();
+  const T = THREE;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RH = 260, t = 10; // výška stropu, tloušťka zdí (cm)
+
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  stage.appendChild(renderer.domElement);
+
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(45, 1, 5, 5000);
+  const controls = new T.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.minDistance = 60;
+  controls.maxDistance = 1400;
+  controls.maxPolarAngle = Math.PI * 0.495;
+
+  // světla
+  scene.add(new T.HemisphereLight(0xffffff, 0xb9b2a6, 0.85));
+  const sun = new T.DirectionalLight(0xffffff, 0.7);
+  sun.position.set(-160, 460, 260);
+  sun.target.position.set(75, 0, -100);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -260, right: 260, top: 260, bottom: -260, near: 50, far: 1200 });
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.bias = -0.0005;
+  scene.add(sun, sun.target);
+
+  // pomocné funkce: kvádr zadaný rozsahem x, y, z v cm
+  const mat = (c, o) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.85, metalness: 0 }, o || {}));
+  const bx = (x0, x1, y0, y1, z0, z1, m, parent) => {
+    const s = new T.Mesh(new T.BoxGeometry(Math.abs(x1 - x0), Math.abs(y1 - y0), Math.abs(z1 - z0)), m);
+    s.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+    s.castShadow = true; s.receiveShadow = true;
+    (parent || scene).add(s);
+    return s;
+  };
+  const edges = (mesh, lm) => mesh.add(new T.LineSegments(new T.EdgesGeometry(mesh.geometry), lm));
+
+  // podlaha komory a chodba
+  bx(-t, 150 + t, -4, 0, -200 - t, t, mat(0xd8ccb6, { roughness: 0.7 }));
+  bx(-90, 240, -4, 0, t, 150, mat(0xcac7c1));
+
+  // mřížka po 10 cm, silnější po 50 cm
+  const fine = [], major = [];
+  for (let x = 0; x <= 150; x += 10) (x % 50 ? fine : major).push(x, 0.15, 0, x, 0.15, -200);
+  for (let z = 0; z <= 200; z += 10) (z % 50 ? fine : major).push(0, 0.15, -z, 150, 0.15, -z);
+  const grid = (a, c, o) => {
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(a, 3));
+    scene.add(new T.LineSegments(g, new T.LineBasicMaterial({ color: c, transparent: true, opacity: o })));
+  };
+  grid(fine, 0x8d8576, 0.3);
+  grid(major, 0x6b6458, 0.6);
+
+  // stěny a strop – každá se zprůhlední, když je kamera za ní
+  const walls = [];
+  const wall = (normal, center, parts, ghostOp) => {
+    const m = mat(0xf1efea, { transparent: true });
+    const lm = new T.LineBasicMaterial({ color: 0x707070, transparent: true, opacity: 0.55 });
+    const g = new T.Group();
+    parts.forEach(p => { const s = bx(p[0], p[1], p[2], p[3], p[4], p[5], m, g); s.castShadow = false; edges(s, lm); });
+    scene.add(g);
+    walls.push({ n: new T.Vector3(...normal), c: new T.Vector3(...center), m, lm, g: ghostOp, o: 1 });
+  };
+  wall([-1, 0, 0], [0, 130, -100], [[-t, 0, 0, RH, -200 - t, t]], 0.1);
+  wall([1, 0, 0], [150, 130, -100], [[150, 150 + t, 0, RH, -200 - t, t]], 0.1);
+  wall([0, 0, -1], [75, 130, -200], [
+    [0, 150, 0, 140, -200 - t, -200], [0, 150, 180, RH, -200 - t, -200],
+    [0, 70, 140, 180, -200 - t, -200], [100, 150, 140, 180, -200 - t, -200]
+  ], 0.1);
+  wall([0, 0, 1], [75, 130, 0], [
+    [0, 8.5, 0, 201.5, 0, t], [81.5, 150, 0, 201.5, 0, t], [0, 150, 201.5, RH, 0, t]
+  ], 0.1);
+  wall([0, 1, 0], [75, RH, -100], [[-t, 150 + t, RH, RH + t, -200 - t, t]], 0);
+
+  // obložková zárubeň: 7,5 cm z obou stran, ostění ve špaletě
+  const white = mat(0xfbfbfa, { roughness: 0.55 });
+  [[-1.5, 0], [t, t + 1.5]].forEach(([z0, z1]) => {
+    bx(2.5, 10, 0, 200, z0, z1, white);
+    bx(80, 87.5, 0, 200, z0, z1, white);
+    bx(2.5, 87.5, 200, 207.5, z0, z1, white);
+  });
+  bx(8.5, 10, 0, 200, 0, t, white);
+  bx(80, 81.5, 0, 200, 0, t, white);
+  bx(8.5, 81.5, 200, 201.5, 0, t, white);
+
+  // dveřní křídlo 70 cm, panty vlevo, otevírá se dovnitř
+  const pivot = new T.Group();
+  pivot.position.set(10, 0, 0);
+  scene.add(pivot);
+  edges(bx(0, 70, 0, 197, 0, 4, mat(0xf4f2ed, { roughness: 0.5 }), pivot), new T.LineBasicMaterial({ color: 0x9a9a9a }));
+  const metal = mat(0x9ea3a8, { roughness: 0.3, metalness: 0.6 });
+  bx(60, 66, 101, 108, -1, 0, metal, pivot); bx(52, 66, 103, 105.5, -4, -1, metal, pivot);
+  bx(60, 66, 101, 108, 4, 5, metal, pivot); bx(52, 66, 103, 105.5, 5, 8, metal, pivot);
+  [20, 175].forEach(y => bx(-1, 1, y, y + 10, -1, 1, metal, pivot));
+
+  // pračka + sušička: zády k pravé stěně, čelem ke vchodu (průzory vystupují do x = 80)
+  const app = mat(0xf8f8f8, { roughness: 0.35 }), strip = mat(0xdcdddf, { roughness: 0.5 });
+  const ring = mat(0xc9cdd1, { roughness: 0.3, metalness: 0.4 }), glass = mat(0x26323b, { roughness: 0.15, metalness: 0.3 });
+  const lineApp = new T.LineBasicMaterial({ color: 0xa9a9a9 });
+  edges(bx(85, 150, 0, 86, -62, -2, app), lineApp);
+  bx(85.5, 150, 86, 94, -61.5, -2.5, strip);
+  edges(bx(85, 150, 94, 180, -62, -2, app), lineApp);
+  [42, 136].forEach(y => {
+    const r = new T.Mesh(new T.CylinderGeometry(17, 17, 3, 48), ring);
+    r.rotation.z = Math.PI / 2; r.position.set(83.5, y, -32); r.castShadow = true; scene.add(r);
+    const g = new T.Mesh(new T.CylinderGeometry(12.5, 12.5, 2.6, 48), glass);
+    g.rotation.z = Math.PI / 2; g.position.set(83.6, y, -32); scene.add(g);
+  });
+  bx(84, 85, 72, 82, -58, -6, strip);
+  bx(84, 85, 166, 176, -58, -6, strip);
+
+  // CatGenie ~50 × 55, v pravém zadním rohu natočený o 45°, zády do rohu (výška odhad 55)
+  const cat = new T.Group();
+  cat.position.set(112.9, 0, -162.9);
+  cat.rotation.y = -Math.PI / 4;
+  scene.add(cat);
+  const catM = mat(0xdfe3e8, { roughness: 0.45 }), catLine = new T.LineBasicMaterial({ color: 0x9aa3ad });
+  edges(bx(-25, 25, 0, 38, -27.5, 27.5, catM, cat), catLine);
+  edges(bx(-25, 25, 38, 55, -27.5, 12, mat(0xc3cad3, { roughness: 0.4 }), cat), catLine);
+  bx(-17, 17, 20, 34, 27.5, 28.5, mat(0x3a4048, { roughness: 0.6 }), cat);
+
+  // revizní dvířka 30 × 40 v zadní stěně
+  bx(70, 100, 140, 180, -200, -198.8, mat(0xe4002b, { roughness: 0.5 }));
+
+  // ===== návrh polic: LTD 18 mm na hranolech =====
+  // z se tu měří od stěny se dveřmi (kladně dovnitř), v 3D jde do záporu
+  const shelves = new T.Group();
+  scene.add(shelves);
+  const ltd = mat(0xe8d6b5, { roughness: 0.6 }), ltdSide = mat(0xdfcaa5, { roughness: 0.6 }), wood = mat(0xd2a96f, { roughness: 0.8 });
+  const sLine = new T.LineBasicMaterial({ color: 0xa48c66 });
+  const P = (x0, x1, z0, z1, y0, y1, m) => { const s = bx(x0, x1, y0, y1, -z1, -z0, m, shelves); if (m !== wood) edges(s, sLine); return s; };
+  const board = (x0, x1, z0, z1, top) => P(x0, x1, z0, z1, top - 1.8, top, ltd);
+
+  // bočnice vedle pračky, 255 cm (kvůli stavění v místnosti), úhelníky k podlaze a stropu
+  P(80, 150, 62, 63.8, 0, 255, ltdSide);
+  [95, 135].forEach(x => {
+    // úhelník u podlahy: rameno na podlaze + rameno na bočnici
+    P(x, x + 4, 63.8, 67.8, 0, 0.4, metal); P(x, x + 4, 63.8, 64.2, 0.4, 4, metal);
+    // u stropu: rameno na bočnici přesahuje 5 cm mezeru ke stropu + rameno pod stropem
+    P(x, x + 4, 63.8, 64.2, 249, 259.6, metal); P(x, x + 4, 63.8, 67.8, 259.6, 260, metal);
+  });
+
+  const WB = 5; // nástěnné hranoly 30 × 50 mm (3 cm od zdi, 5 cm na výšku)
+  const wb = (x0, x1, z0, z1, top) => P(x0, x1, z0, z1, top - 1.8 - WB, top - 1.8, wood);
+  const st = (x0, x1, z0, z1, top) => P(x0, x1, z0, z1, top - 5.8, top - 1.8, wood); // výztuha 20 × 40 na výšku
+
+  // L: pravá stěna 60 cm, zadní 50 cm, police ve 90, 135, 190 a 225 cm – bez sloupku
+  [90, 135, 190, 225].forEach(h => {
+    board(90, 150, 63.8, 200, h);            // pravá police 136 × 60
+    board(0, 90, 150, 200, h);               // zadní police 90 × 50
+    wb(147, 150, 66.8, 197, h);              // pravá stěna
+    wb(93, 147, 63.8, 66.8, h);              // na bočnici
+    wb(3, 147, 197, 200, h);                 // zadní stěna, jeden kus pod obě police
+    wb(0, 3, 150, 197, h);                   // levá stěna pod zadní policí
+    // nosník 30 × 50 na výšku pod volnou hranou pravé police: od bočnice až k zadní stěně
+    P(90, 93, 63.8, 197, h - 6.8, h - 1.8, wood);
+    // lišta přišroubovaná z boku k nosníku, nese pravý konec zadní police
+    P(87, 90, 152, 197, h - 6.8, h - 1.8, wood);
+    // výztuha zadní police 20 × 40 od levé stěny až k boku nosníku
+    st(3, 90, 150, 152, h);
+    // úhelník 40 × 40 ve vnitřním rohu spoje
+    P(86, 90, 149.6, 150, h - 5.3, h - 2.3, metal);
+    P(89.6, 90, 146, 150, h - 5.3, h - 2.3, metal);
+  });
+
+  // nad pračkou – jen jedna police ve 190 cm, leží na třech stranách
+  [190].forEach(h => {
+    board(80, 150, 2, 62, h);
+    wb(88, 147, 0, 3, h); wb(147, 150, 3, 59, h); wb(82, 147, 59, 62, h);
+  });
+
+  // levá stěna – rovná police 30 cm ve 210 cm na třech konzolích
+  board(0, 30, 0, 150, 210);
+  [20, 75, 135].forEach(z => { P(0, 0.5, z, z + 3, 188, 208.2, metal); P(0.5, 26, z, z + 3, 207.7, 208.2, metal); });
+  // levá stěna – lišty s háčky hned za dveřmi
+  P(0, 2, 75, 137, 148, 153, wood);
+  [82, 96, 110, 124].forEach(z => bx(2, 9, 147, 149, -z - 1.2, -z, metal, shelves));
+  P(0, 2, 75, 137, 98, 103, wood);
+  [88, 118].forEach(z => bx(2, 9, 97, 99, -z - 1.2, -z, metal, shelves));
+
+  // kóty
+  const dimM = new T.LineBasicMaterial({ color: 0x8a8a8a });
+  const dim = (a, b, k) => {
+    const A = new T.Vector3(...a), B = new T.Vector3(...b), K = new T.Vector3(...k);
+    const g = new T.BufferGeometry().setFromPoints([A, B, A.clone().sub(K), A.clone().add(K), B.clone().sub(K), B.clone().add(K)]);
+    scene.add(new T.LineSegments(g, dimM));
+  };
+  dim([0, RH + 14, t], [150, RH + 14, t], [0, 6, 0]);
+  dim([150 + t + 6, RH + 14, 0], [150 + t + 6, RH + 14, -200], [0, 6, 0]);
+  dim([150 + t + 20, 0, t + 20], [150 + t + 20, RH, t + 20], [6, 0, 0]);
+
+  // popisky (HTML nad plátnem)
+  const labels = [];
+  const label = (txt, p, cls, grp) => {
+    const el = document.createElement('div');
+    el.className = 'lbl' + (cls ? ' ' + cls : '');
+    el.textContent = txt;
+    stage.appendChild(el);
+    labels.push({ el, p: new T.Vector3(...p), grp });
+  };
+  label('150 cm', [75, RH + 26, t]);
+  label('200 cm', [150 + t + 6, RH + 26, -100]);
+  label('260 cm', [150 + t + 20, 130, t + 20]);
+  label('dveře 70', [45, 222, t + 4]);
+  label('pračka + sušička', [78, 95, -32]);
+  label('revizní dvířka 30 × 40', [85, 160, -197], 'a');
+  label('CatGenie', [112.9, 72, -162.9]);
+  label('háčky: vysavač, mop, štafle, prkno', [12, 170, -106], '', shelves);
+  label('levá police 210 cm', [15, 220, -70], '', shelves);
+  label('pravá stěna 60 cm', [120, 160, -110], '', shelves);
+  label('drogerie', [125, 100, -92], '', shelves);
+  label('zadní stěna 50 cm', [36, 100, -170], '', shelves);
+  label('L ve 190 a 225 cm', [115, 200, -32], '', shelves);
+
+  // pohledy
+  const views = {
+    iso: { p: [-210, 300, 210], t: [75, 80, -100] },
+    out: { p: [45, 170, 330], t: [60, 100, -100] },
+    top: { p: [75, 620, -40], t: [75, 0, -100] },
+    back: { p: [330, 330, -400], t: [75, 90, -100] }
+  };
+  camera.position.set(...views.iso.p);
+  controls.target.set(...views.iso.t);
+  controls.update();
+
+  let tw = null;
+  const go = k => {
+    const v = views[k], p1 = new T.Vector3(...v.p), t1 = new T.Vector3(...v.t);
+    if (reduce) { camera.position.copy(p1); controls.target.copy(t1); tw = null; return; }
+    tw = { p0: camera.position.clone(), t0: controls.target.clone(), p1, t1, s: performance.now(), d: 700 };
+  };
+  const viewBtns = [...document.querySelectorAll('.bar button[data-v]')];
+  viewBtns.forEach(b => b.addEventListener('click', () => {
+    viewBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    go(b.dataset.v);
+  }));
+  controls.addEventListener('start', () => { tw = null; });
+
+  const shelfBtn = document.getElementById('shelves');
+  shelfBtn.addEventListener('click', () => {
+    shelves.visible = !shelves.visible;
+    shelfBtn.setAttribute('aria-pressed', String(shelves.visible));
+  });
+
+  let labelsOn = false;
+  const lblBtn = document.getElementById('labels');
+  lblBtn.addEventListener('click', () => {
+    labelsOn = !labelsOn;
+    lblBtn.setAttribute('aria-pressed', String(labelsOn));
+  });
+
+  let ghostOn = true;
+  const ghostBtn = document.getElementById('ghost');
+  ghostBtn.addEventListener('click', () => {
+    ghostOn = !ghostOn;
+    ghostBtn.setAttribute('aria-pressed', String(ghostOn));
+  });
+
+  const doorIn = document.getElementById('door'), doorOut = document.getElementById('doorv');
+  let doorT = doorIn.value * Math.PI / 180;
+  pivot.rotation.y = doorT;
+  doorIn.addEventListener('input', () => {
+    doorOut.textContent = doorIn.value + '°';
+    doorT = doorIn.value * Math.PI / 180;
+  });
+
+  let W = 1, Hs = 1;
+  const ro = new ResizeObserver(() => {
+    W = stage.clientWidth || 1; Hs = stage.clientHeight || 1;
+    renderer.setSize(W, Hs, false);
+    camera.aspect = W / Hs;
+    camera.updateProjectionMatrix();
+  });
+  ro.observe(stage);
+
+  const tmp = new T.Vector3();
+  renderer.setAnimationLoop(() => {
+    if (tw) {
+      let k = Math.min(1, (performance.now() - tw.s) / tw.d);
+      const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      camera.position.lerpVectors(tw.p0, tw.p1, e);
+      controls.target.lerpVectors(tw.t0, tw.t1, e);
+      if (k >= 1) tw = null;
+    }
+    controls.update();
+
+    pivot.rotation.y += (doorT - pivot.rotation.y) * (reduce ? 1 : 0.2);
+
+    walls.forEach(w => {
+      const behind = tmp.copy(camera.position).sub(w.c).dot(w.n) > 0;
+      const target = behind && (ghostOn || w.g === 0) ? w.g : 1;
+      w.o += (target - w.o) * (reduce ? 1 : 0.18);
+      w.m.opacity = w.o;
+      w.m.depthWrite = w.o > 0.6;
+      w.lm.opacity = 0.2 + 0.35 * w.o;
+    });
+
+    renderer.render(scene, camera);
+
+    labels.forEach(l => {
+      tmp.copy(l.p).project(camera);
+      const vis = labelsOn && (!l.grp || l.grp.visible) && tmp.z > -1 && tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05;
+      l.el.style.display = vis ? '' : 'none';
+      if (vis) l.el.style.transform = 'translate(' + ((tmp.x + 1) / 2 * W).toFixed(1) + 'px,' + ((1 - tmp.y) / 2 * Hs).toFixed(1) + 'px) translate(-50%,-50%)';
+    });
+  });
+}
+}
+</script>
+</body>
+</html>
