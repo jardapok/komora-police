@@ -21,7 +21,7 @@ a{color:inherit}
 <body>
 <main class="band">
 <h1>Komora 150 × 200 × 260 cm a návrh polic</h1>
-<p class="sub">3D model podle zadaných rozměrů. Tažením otáčíš, kolečkem nebo dvěma prsty přibližuješ, pravým tlačítkem posouváš. Stěna mezi tebou a komorou se zprůhlední.</p>
+<p class="sub">3D model podle zadaných rozměrů. Tažením otáčíš, kolečkem nebo dvěma prsty přibližuješ, pravým tlačítkem posouváš. Stěna mezi tebou a komorou se zprůhlední. Kóty jsou v cm, výšky polic se měří k jejich horní ploše.</p>
 
 <style>
 main.band{max-width:1720px}
@@ -29,6 +29,7 @@ main.band{max-width:1720px}
 .stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 .lbl{position:absolute;left:0;top:0;pointer-events:none;font:600 13px/1.2 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--chip);padding:3px 7px;border-radius:5px;white-space:nowrap}
 .lbl.a{color:#fff;background:var(--acc)}
+.lbl.k{font-size:12px;padding:1px 5px;font-variant-numeric:tabular-nums;border:1px solid var(--line)}
 .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);text-align:center;padding:20px}
 .bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:14px 0 0}
 .bar button{font:600 15px Archivo,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
@@ -48,6 +49,7 @@ main.band{max-width:1720px}
   <button type="button" id="shelves" aria-pressed="true">Police</button>
   <button type="button" id="ghost" aria-pressed="true">Průhledné stěny</button>
   <button type="button" id="labels" aria-pressed="false">Popisky</button>
+  <button type="button" id="dims" aria-pressed="true">Kóty</button>
   <label class="door">Dveře <input type="range" id="door" min="0" max="90" step="1" value="75"><output id="doorv">75°</output></label>
 </div>
 </main>
@@ -60,7 +62,7 @@ main.band{max-width:1720px}
 </style>
 <section class="band notes">
 <h2>Návrh polic</h2>
-<p class="sub">Úložný prostor je v L po zadní (50 cm) a pravé (60 cm) stěně, včetně místa nad pračkou. Levá stěna zůstane na háčky a nahoře má jednu rovnou polici, nad dveřmi nic. Desky z LTD 18 mm leží na hranolech 30 × 50 mm přišroubovaných do zdi. Počítám se zděnými nebo betonovými stěnami a stropem.</p>
+<p class="sub">Úložný prostor je v L po zadní (45 cm) a pravé (60 cm) stěně, včetně místa nad pračkou. Levá stěna zůstane na háčky a nahoře má jednu rovnou polici, nad dveřmi nic. Desky z LTD 18 mm leží na hranolech 30 × 50 mm přišroubovaných do zdi. Počítám se zděnými nebo betonovými stěnami a stropem.</p>
 <ul>
 <li><b>L po zadní a pravé stěně</b> – police ve 90, 135, 190 a 225 cm. Rozestupy vycházejí 45, 55 a 35 cm a nad horní policí zbývá 35 cm ke stropu. CatGenie stojí pod L a má nad sebou 35 cm.</li>
 <li><b>Roh L bez sloupku</b> – pod volnou hranou pravé police vede nosník z hranolu 30 × 50 na výšku. Leží na hranolu na bočnici a na hranolu na zadní stěně, je tedy podepřený na obou koncích. K jeho boku je přišroubovaná lišta, na které leží pravý konec zadní police. Výztuha pod přední hranou zadní police (20 × 40 na výšku) vede od levé stěny až k boku nosníku a ve vnitřním rohu spoje je kovový úhelník: jedno rameno přišroubované do čela výztuhy, druhé do boku nosníku. Každá police tak leží po celém obvodu a nic nestojí na zemi.</li>
@@ -82,12 +84,12 @@ main.band{max-width:1720px}
 <tbody>
 <tr><td>Bočnice u pračky</td><td class="n">255 × 70</td><td class="n">1</td></tr>
 <tr><td>Pravá stěna (90, 135, 190, 225)</td><td class="n">136 × 60</td><td class="n">4</td></tr>
-<tr><td>Zadní stěna (90, 135, 190, 225)</td><td class="n">90 × 50</td><td class="n">4</td></tr>
+<tr><td>Zadní stěna (90, 135, 190, 225)</td><td class="n">90 × 45</td><td class="n">4</td></tr>
 <tr><td>Nad pračkou (190)</td><td class="n">70 × 60</td><td class="n">1</td></tr>
-<tr><td>Levá stěna (210)</td><td class="n">150 × 30</td><td class="n">1</td></tr>
+<tr><td>Levá stěna (210)</td><td class="n">155 × 30</td><td class="n">1</td></tr>
 </tbody>
 </table>
-<p class="sub">Desek je asi 7,7 m², vejde se to do dvou velkých desek LTD 280 × 207 cm. V hobbymarketu ti díly nařežou a olepí hrany.</p>
+<p class="sub">Desek je asi 7,6 m², vejde se to do dvou velkých desek LTD 280 × 207 cm. V hobbymarketu ti díly nařežou a olepí hrany.</p>
 <h2>Hranoly a kování</h2>
 <ul>
 <li><b>Hranol 30 × 50 mm</b> – asi 25 m (nástěnné hranoly, nosníky pod pravými policemi a lišty pod spojem), tedy 9 kusů po 3 m. Nosníky jsou 133 cm, vejdou se dva do jednoho kusu. Kotvit každých 30–40 cm hmoždinkou 8 mm a vrutem 6 × 80.</li>
@@ -257,23 +259,23 @@ if (!window.THREE || !THREE.OrbitControls) {
   const wb = (x0, x1, z0, z1, top) => P(x0, x1, z0, z1, top - 1.8 - WB, top - 1.8, wood);
   const st = (x0, x1, z0, z1, top) => P(x0, x1, z0, z1, top - 5.8, top - 1.8, wood); // výztuha 20 × 40 na výšku
 
-  // L: pravá stěna 60 cm, zadní 50 cm, police ve 90, 135, 190 a 225 cm – bez sloupku
+  // L: pravá stěna 60 cm, zadní 45 cm, police ve 90, 135, 190 a 225 cm – bez sloupku
   [90, 135, 190, 225].forEach(h => {
     board(90, 150, 63.8, 200, h);            // pravá police 136 × 60
-    board(0, 90, 150, 200, h);               // zadní police 90 × 50
+    board(0, 90, 155, 200, h);               // zadní police 90 × 45
     wb(147, 150, 66.8, 197, h);              // pravá stěna
     wb(93, 147, 63.8, 66.8, h);              // na bočnici
     wb(3, 147, 197, 200, h);                 // zadní stěna, jeden kus pod obě police
-    wb(0, 3, 150, 197, h);                   // levá stěna pod zadní policí
+    wb(0, 3, 155, 197, h);                   // levá stěna pod zadní policí
     // nosník 30 × 50 na výšku pod volnou hranou pravé police: od bočnice až k zadní stěně
     P(90, 93, 63.8, 197, h - 6.8, h - 1.8, wood);
     // lišta přišroubovaná z boku k nosníku, nese pravý konec zadní police
-    P(87, 90, 152, 197, h - 6.8, h - 1.8, wood);
+    P(87, 90, 157, 197, h - 6.8, h - 1.8, wood);
     // výztuha zadní police 20 × 40 od levé stěny až k boku nosníku
-    st(3, 90, 150, 152, h);
+    st(3, 90, 155, 157, h);
     // úhelník 40 × 40 ve vnitřním rohu spoje
-    P(86, 90, 149.6, 150, h - 5.3, h - 2.3, metal);
-    P(89.6, 90, 146, 150, h - 5.3, h - 2.3, metal);
+    P(86, 90, 154.6, 155, h - 5.3, h - 2.3, metal);
+    P(89.6, 90, 151, 155, h - 5.3, h - 2.3, metal);
   });
 
   // nad pračkou – jen jedna police ve 190 cm, leží na třech stranách
@@ -283,7 +285,7 @@ if (!window.THREE || !THREE.OrbitControls) {
   });
 
   // levá stěna – rovná police 30 cm ve 210 cm na třech konzolích
-  board(0, 30, 0, 150, 210);
+  board(0, 30, 0, 155, 210);
   [20, 75, 135].forEach(z => { P(0, 0.5, z, z + 3, 188, 208.2, metal); P(0.5, 26, z, z + 3, 207.7, 208.2, metal); });
   // levá stěna – lišty s háčky hned za dveřmi
   P(0, 2, 75, 137, 148, 153, wood);
@@ -291,38 +293,63 @@ if (!window.THREE || !THREE.OrbitControls) {
   P(0, 2, 75, 137, 98, 103, wood);
   [88, 118].forEach(z => bx(2, 9, 97, 99, -z - 1.2, -z, metal, shelves));
 
-  // kóty
-  const dimM = new T.LineBasicMaterial({ color: 0x8a8a8a });
-  const dim = (a, b, k) => {
-    const A = new T.Vector3(...a), B = new T.Vector3(...b), K = new T.Vector3(...k);
-    const g = new T.BufferGeometry().setFromPoints([A, B, A.clone().sub(K), A.clone().add(K), B.clone().sub(K), B.clone().add(K)]);
-    scene.add(new T.LineSegments(g, dimM));
-  };
-  dim([0, RH + 14, t], [150, RH + 14, t], [0, 6, 0]);
-  dim([150 + t + 6, RH + 14, 0], [150 + t + 6, RH + 14, -200], [0, 6, 0]);
-  dim([150 + t + 20, 0, t + 20], [150 + t + 20, RH, t + 20], [6, 0, 0]);
-
-  // popisky (HTML nad plátnem)
+  // popisky (HTML nad plátnem); k = kóta, zobrazuje se tlačítkem Kóty
   const labels = [];
-  const label = (txt, p, cls, grp) => {
+  const label = (txt, p, cls, grp, k) => {
     const el = document.createElement('div');
     el.className = 'lbl' + (cls ? ' ' + cls : '');
     el.textContent = txt;
     stage.appendChild(el);
-    labels.push({ el, p: new T.Vector3(...p), grp });
+    labels.push({ el, p: new T.Vector3(...p), grp, k: !!k });
   };
-  label('150 cm', [75, RH + 26, t]);
-  label('200 cm', [150 + t + 6, RH + 26, -100]);
-  label('260 cm', [150 + t + 20, 130, t + 20]);
+
+  // kóty: místnost + police (kóty polic se skryjí s policemi)
+  const dimM = new T.LineBasicMaterial({ color: 0x8a8a8a }), kM = new T.LineBasicMaterial({ color: 0x6f6f6f });
+  const dimsRoom = new T.Group(), dimsShelf = new T.Group();
+  scene.add(dimsRoom); shelves.add(dimsShelf);
+  const dim = (a, b, k, m, grp) => {
+    const A = new T.Vector3(...a), B = new T.Vector3(...b), K = new T.Vector3(...k);
+    const g = new T.BufferGeometry().setFromPoints([A, B, A.clone().sub(K), A.clone().add(K), B.clone().sub(K), B.clone().add(K)]);
+    (grp || dimsRoom).add(new T.LineSegments(g, m || dimM));
+  };
+  const kota = (a, b, k, txt) => {
+    dim(a, b, k, kM, dimsShelf);
+    label(txt, a.map((v, i) => (v + b[i]) / 2), 'k', shelves, true);
+  };
+  dim([0, RH + 14, t], [150, RH + 14, t], [0, 6, 0]);
+  dim([150 + t + 6, RH + 14, 0], [150 + t + 6, RH + 14, -200], [0, 6, 0]);
+  dim([150 + t + 20, 0, t + 20], [150 + t + 20, RH, t + 20], [6, 0, 0]);
+  label('150', [75, RH + 26, t], 'k', null, true);
+  label('200', [150 + t + 6, RH + 26, -100], 'k', null, true);
+  label('260', [150 + t + 20, 130, t + 20], 'k', null, true);
+  // L nahoře na polici ve 225 cm: pravá 136 × 60, zadní 90 × 45
+  kota([92, 226, -63.8], [92, 226, -200], [0, 3, 0], '136');
+  kota([90, 226, -120], [150, 226, -120], [0, 3, 0], '60');
+  kota([0, 226, -158], [90, 226, -158], [0, 3, 0], '90');
+  kota([4, 226, -155], [4, 226, -200], [0, 3, 0], '45');
+  // výšky polic L od podlahy a rozestupy (před zadními policemi)
+  [0, 90, 135, 190, 225, RH].reduce((y0, y1) => { kota([45, y0, -153], [45, y1, -153], [4, 0, 0], String(y1 - y0)); return y1; });
+  // levá police 155 × 30 ve 210 cm
+  kota([0, 211, -152], [30, 211, -152], [0, 3, 0], '30');
+  kota([27, 211, 0], [27, 211, -155], [0, 3, 0], '155');
+  kota([2, 0, -146], [2, 210, -146], [0, 0, 4], '210');
+  // police nad pračkou 70 × 60 ve 190 cm
+  kota([80, 191, -4], [150, 191, -4], [0, 3, 0], '70');
+  kota([83, 191, -2], [83, 191, -62], [0, 3, 0], '60');
+  kota([148, 0, -1], [148, 190, -1], [0, 0, 4], '190');
+  // průchod u podlahy
+  kota([0, 1, -110], [90, 1, -110], [0, 0, 4], 'průchod 90 (u háčků ~60)');
+
+  // popisky
   label('dveře 70', [45, 222, t + 4]);
   label('pračka + sušička', [78, 95, -32]);
-  label('revizní dvířka 30 × 40', [85, 160, -197], 'a');
+  label('revizní dvířka 30 × 40 (140–180)', [85, 160, -197], 'a');
   label('CatGenie', [112.9, 72, -162.9]);
   label('háčky: vysavač, mop, štafle, prkno', [12, 170, -106], '', shelves);
   label('levá police 210 cm', [15, 220, -70], '', shelves);
   label('pravá stěna 60 cm', [120, 160, -110], '', shelves);
   label('drogerie', [125, 100, -92], '', shelves);
-  label('zadní stěna 50 cm', [36, 100, -170], '', shelves);
+  label('zadní stěna 45 cm', [36, 100, -175], '', shelves);
   label('L ve 190 a 225 cm', [115, 200, -32], '', shelves);
 
   // pohledy
@@ -360,6 +387,14 @@ if (!window.THREE || !THREE.OrbitControls) {
   lblBtn.addEventListener('click', () => {
     labelsOn = !labelsOn;
     lblBtn.setAttribute('aria-pressed', String(labelsOn));
+  });
+
+  let dimsOn = true;
+  const dimBtn = document.getElementById('dims');
+  dimBtn.addEventListener('click', () => {
+    dimsOn = !dimsOn;
+    dimsRoom.visible = dimsShelf.visible = dimsOn;
+    dimBtn.setAttribute('aria-pressed', String(dimsOn));
   });
 
   let ghostOn = true;
@@ -412,7 +447,7 @@ if (!window.THREE || !THREE.OrbitControls) {
 
     labels.forEach(l => {
       tmp.copy(l.p).project(camera);
-      const vis = labelsOn && (!l.grp || l.grp.visible) && tmp.z > -1 && tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05;
+      const vis = (l.k ? dimsOn : labelsOn) && (!l.grp || l.grp.visible) && tmp.z > -1 && tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05;
       l.el.style.display = vis ? '' : 'none';
       if (vis) l.el.style.transform = 'translate(' + ((tmp.x + 1) / 2 * W).toFixed(1) + 'px,' + ((1 - tmp.y) / 2 * Hs).toFixed(1) + 'px) translate(-50%,-50%)';
     });
